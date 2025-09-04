@@ -1,0 +1,46 @@
+server:
+  port: 8888
+# 注册中心
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: http://192.168.239.134:8848
+    # 路由配置
+    gateway:
+      routes:
+        # product服务的路由配置
+        - id: product-route
+          predicates:
+            - Path=/api/product/**
+          uri: lb://service-product
+        - id: sms-route
+          predicates:
+            - Path=/api/user/sms/**
+          uri: lb://service-sms
+        # user路由路径包含了sms的路径，必须配置在sms的下面
+        - id: user-route
+          predicates:
+            - Path=/api/user/**
+          uri: lb://service-user
+        - id: cart-route
+          predicates:
+            - Path=/api/user/cart/**
+          uri: lb://service-cart
+#      globalcors:
+#        cors-configurations:
+#          '[/**]':
+#            allowedOriginPatterns: "*"
+#            # 允许请求中携带的头信息
+#            allowedHeaders: "*"
+#            # 运行跨域的请求方式
+#            allowedMethods: "*"
+#            # 跨域检测的有效期,单位s
+#            maxAge: 36000
+  data:
+    redis:
+      host: 192.168.239.134
+      port: 6389
+      password: 123456
+  main:
+    web-application-type: reactive

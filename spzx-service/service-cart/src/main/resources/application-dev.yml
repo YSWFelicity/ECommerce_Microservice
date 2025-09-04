@@ -1,0 +1,19 @@
+# 端口号
+server:
+  port: 8541
+# 数据库连接池配置
+spring:
+  data:
+    redis:
+      host: 192.168.239.134
+      port: 6389
+      password: 123456
+# nacos注册中心
+  cloud:
+    nacos:
+      discovery:
+        server-addr: http://192.168.239.134:8848
+feign:
+  sentinel:
+    # 启用sentinel对feign的代理:
+    enabled: true

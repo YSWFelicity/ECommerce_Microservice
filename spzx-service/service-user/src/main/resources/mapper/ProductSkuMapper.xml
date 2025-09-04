@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.spzx.product.mapper.ProductSkuMapper">
+
+    <select id="selectListByCondition" resultType="com.atguigu.spzx.model.entity.product.ProductSku">
+        SELECT t1.*
+        FROM product_sku t1
+        join product p on p.id = t1.product_id
+        <where>
+            p.is_deleted = 0
+            AND t1.is_deleted = 0
+            <if test="productSearchDTO.brandId != null">
+                AND p.brand_id = #{productSearchDTO.brandId}
+            </if>
+            <if test="productSearchDTO.category1Id != null">
+                AND p.category1_id = #{productSearchDTO.category1Id}
+            </if>
+            <if test="productSearchDTO.category2Id != null">
+                AND p.category2_id = #{productSearchDTO.category2Id}
+            </if>
+            <if test="productSearchDTO.category3Id != null">
+                AND p.category3_id = #{productSearchDTO.category3Id}
+            </if>
+            <if test="productSearchDTO.keyword != null and productSearchDTO.keyword != ''">
+                AND t1.sku_name like CONCAT('%' , #{productSearchDTO.keyword} ,'%')
+            </if>
+        </where>
+        order by
+        <if test="productSearchDTO.order == null or productSearchDTO.order == 1">
+            t1.sale_num DESC
+        </if>
+        <if test="productSearchDTO.order == 2">
+            t1.sale_price ASC
+        </if>
+        <if test="productSearchDTO.order == 3">
+            t1.sale_price DESC
+        </if>
+    </select>
+
+    <select id="selectListByCondition2" resultType="com.atguigu.spzx.model.entity.product.ProductSku">
+        SELECT t1.*
+        FROM product_sku t1
+        join product t2 on t2.id = t1.product_id
+        ${ew.customSqlSegment}
+    </select>
+</mapper>

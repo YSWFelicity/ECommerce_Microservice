@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.spzx.manager.mapper.ProductMapper">
+
+    <select id="selectByCondition" resultType="com.atguigu.spzx.model.vo.product.ProductVO">
+        SELECT t1.id, t1.name, t1.unit_name, t1.slider_urls, t1.status,
+        t1.audit_status , b.name AS brand_name,
+        t2.name AS category1Name,
+        t3.name AS category2Name,
+        t4.name AS category3Name
+        FROM product t1
+        LEFT JOIN brand b on t1.brand_id = b.id
+        LEFT JOIN category t2 ON t1.category1_id = t2.id
+        LEFT JOIN category t3 ON t1.category2_id = t3.id
+        LEFT JOIN category t4 ON t1.category3_id = t4.id
+        <where>
+            t1.is_deleted = 0
+            <if test="brandId!=null">
+                and t1.brand_id = #{brandId}
+            </if>
+            <if test="category1Id!=null">
+                and t1.category1_id = #{category1Id}
+            </if>
+            <if test="category2Id!=null">
+                and t1.category2_id = #{category2Id}
+            </if>
+            <if test="category3Id!=null">
+                and t1.category3_id = #{category3Id}
+            </if>
+        </where>
+    </select>
+
+    <update id="deleteById">
+        UPDATE product SET is_deleted = 1
+        WHERE is_deleted =0  AND id = #{id}
+    </update>
+
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product(name, brand_id, category1_id, category2_id, category3_id, unit_name, slider_urls,
+        spec_value, status, audit_status, create_time, update_time, is_deleted)
+        VALUES(#{name} , #{brandId} , #{category1Id} , #{category2Id} ,#{category3Id} , #{unitName},
+        #{sliderUrls} ,#{specValue} , #{status} , #{auditStatus} , now(),now() , 0 )
+    </insert>
+
+    <select id="selectById" resultType="com.atguigu.spzx.model.entity.product.Product">
+        SELECT id, name, brand_id, category1_id, category2_id, category3_id, unit_name, slider_urls, spec_value, status, audit_status, audit_message, create_time, update_time, is_deleted FROM product WHERE is_deleted = 0 AND id = #{id}
+    </select>
+
+    <update id="updateById">
+        UPDATE product SET
+        name = #{name} , brand_id = #{brandId} , category1_id = #{category1Id} , category2_id = #{category2Id},
+        category3_id = #{category3Id} , unit_name = #{unitName} , slider_urls = #{sliderUrls} ,update_time = now()
+        WHERE is_deleted = 0 AND id = #{id}
+    </update>
+
+    <update id="updateStatusById">
+        UPDATE product SET status = #{status},update_time = now()
+        WHERE is_deleted = 0 AND id = #{id}
+    </update>
+
+    <update id="updateAuditStatusById">
+        UPDATE product SET audit_status = #{auditStatus}, audit_message = '商品违规' , update_time = now()
+        WHERE is_deleted = 0 AND id = #{id}
+    </update>
+</mapper>

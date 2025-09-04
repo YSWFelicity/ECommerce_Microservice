@@ -1,0 +1,54 @@
+# 端口号: 0~65535  0~1024一般是系统保留的   尽量使用大一点的端口
+server:
+  port: 8502
+# 数据库连接池配置
+# redis配置
+spring:
+  datasource:
+    url: jdbc:mysql://192.168.239.134:3306/db_spzx?serverTimezone=GMT%2B8&useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.zaxxer.hikari.HikariDataSource
+  data:
+    redis:
+      host: 192.168.239.134
+      port: 6389
+      password: 123456
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  task:
+    execution:
+      pool:
+        # 使用Async时建议一定要配置最大的线程数
+        # 每个线程jvm都会分配1m的内存， OOM内存溢出
+        max-size: 80
+        # 使用async时不能及时执行的任务缓存的任务队列 不设置默认为Integer.MAX_VALUE 任务太多也会导致oom
+        queue-capacity: 200
+      shutdown:
+        # 当服务正常停止时 等待还未执行完的异步任务线程正常结束后 再停止
+        await-termination: true
+mybatis:
+  #mybatis全局配置文件路径
+  config-location: classpath:/mybatis-config.xml
+  #mapper映射文件路径
+  mapper-locations: classpath*:/mapper/*.xml
+
+
+
+spzx:
+  minio:
+    endpoint: "http://192.168.239.134:9000"
+    accessKey: "admin"
+    secretKey: "admin123456"
+    bucket: "spzx"
+  auth:
+    # 白名单
+    whiteUrls:
+      - "/admin/system/index/login"
+      - "/admin/system/index/generateCodeImg"
+      - "/doc.html"
+      - "/webjars/**"
+      - "/favicon.ico"
+      - "/v3/api-docs/**"

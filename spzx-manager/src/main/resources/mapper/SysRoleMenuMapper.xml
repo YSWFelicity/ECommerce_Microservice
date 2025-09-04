@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.spzx.manager.mapper.SysRoleMenuMapper">
+
+    <delete id="deleteByRoleId">
+        DELETE FROM sys_role_menu WHERE role_id = #{roleId,jdbcType=BIGINT}
+    </delete>
+
+    <insert id="assignMenus2Role">
+        INSERT INTO sys_role_menu (role_id, menu_id, create_time, update_time, is_deleted,
+        is_half)
+        VALUES
+            <foreach collection="menuIds" item="menuId" separator=",">
+                (#{roleId,jdbcType=BIGINT} , #{menuId,jdbcType=BIGINT} ,
+                now() , now() ,0 , 0)
+            </foreach>
+    </insert>
+</mapper>

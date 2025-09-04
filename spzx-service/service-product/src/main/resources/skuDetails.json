@@ -1,0 +1,81 @@
+{
+  "code": 0,
+  "message": "string",
+  "data": {
+    "productSku": {
+      "id": 0,
+      "createTime": "2019-08-24T14:15:22Z",
+      "updateTime": "2019-08-24T14:15:22Z",
+      "isDeleted": 0,
+      "skuCode": "string",
+      "skuName": "string",
+      "productId": 0,
+      "thumbImg": "string",
+      "salePrice": 0,
+      "marketPrice": 0,
+      "costPrice": 0,
+      "stockNum": 0,
+      "saleNum": 0,
+      "skuSpec": "string",
+      "weight": "string",
+      "volume": "string",
+      "status": 0
+    },
+    "product": {
+      "id": 0,
+      "createTime": "2019-08-24T14:15:22Z",
+      "updateTime": "2019-08-24T14:15:22Z",
+      "isDeleted": 0,
+      "name": "string",
+      "brandId": 0,
+      "category1Id": 0,
+      "category2Id": 0,
+      "category3Id": 0,
+      "unitName": "string",
+      "sliderUrls": "string",
+      "specValue": "string",
+      "status": 0,
+      "auditStatus": 0,
+      "auditMessage": "string",
+      "brandName": "string",
+      "category1Name": "string",
+      "category2Name": "string",
+      "category3Name": "string",
+      "productSkuList": [
+        {
+          "id": 0,
+          "createTime": "2019-08-24T14:15:22Z",
+          "updateTime": "2019-08-24T14:15:22Z",
+          "isDeleted": 0,
+          "skuCode": "string",
+          "skuName": "string",
+          "productId": 0,
+          "thumbImg": "string",
+          "salePrice": 0,
+          "marketPrice": 0,
+          "costPrice": 0,
+          "stockNum": 0,
+          "saleNum": 0,
+          "skuSpec": "string",
+          "weight": "string",
+          "volume": "string",
+          "status": 0
+        }
+      ],
+      "detailsImageUrls": "string"
+    },
+    "sliderUrlList": [
+      "string"
+    ],
+    "detailsImageUrlList": [
+      "string"
+    ],
+    "specValueList": [
+      {}
+    ],
+    "skuSpecValueMap": {
+      "property1": {},
+      "property2": {}
+    }
+  }
+}

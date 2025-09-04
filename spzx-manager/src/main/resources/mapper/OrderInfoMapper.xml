@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.spzx.manager.mapper.OrderInfoMapper">
+
+    <select id="selectOrderStatistics" resultType="java.util.Map">
+        select IF(SUM(total_amount) IS NULL , 0 , SUM(total_amount)) AS totalAmount , COUNT(1) AS totalNum
+        from order_info where DATE(create_time) = #{date}
+        AND is_deleted = 0;
+    </select>
+</mapper>

@@ -1,0 +1,22 @@
+# Java / Build
+**/target/
+**/build/
+.mvn/
+.gradle/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS / Temp
+.DS_Store
+
+# Frontend (若有)
+node_modules/
+dist/
+
+# Secrets (若有)
+.env
+*.local

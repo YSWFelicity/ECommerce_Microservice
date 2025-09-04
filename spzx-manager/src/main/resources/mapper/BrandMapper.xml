@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.spzx.manager.mapper.BrandMapper">
+
+    <insert id="save">
+        INSERT INTO brand ( name, logo, create_time, update_time, is_deleted)
+        VALUES(#{name,jdbcType=VARCHAR} , #{logo,jdbcType=VARCHAR} , now() , now() , 0)
+    </insert>
+
+    <update id="deleteByIds">
+        UPDATE brand SET is_deleted = 1 , update_time = now()
+        WHERE is_deleted = 0  AND id in
+        <foreach collection="list" item="id" separator="," open="(" close=")">
+            #{id,jdbcType=BIGINT}
+        </foreach>
+    </update>
+
+    <select id="selectById" resultType="com.atguigu.spzx.model.entity.product.Brand">
+        SELECT id, name, logo, create_time, update_time, is_deleted
+        FROM brand WHERE is_deleted =0  AND id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <update id="update">
+        UPDATE brand
+        <set>
+            <if test="name != null and name != ''">
+                name = #{name,jdbcType=VARCHAR} ,
+            </if>
+            <if test="logo != null and logo != ''">
+                logo = #{logo,jdbcType=VARCHAR} ,
+            </if>
+            update_time = now()
+        </set>
+
+        WHERE is_deleted = 0  AND id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectAll" resultType="com.atguigu.spzx.model.entity.product.Brand">
+        SELECT  id, name, logo, create_time, update_time, is_deleted
+        FROM brand WHERE is_deleted = 0
+    </select>
+</mapper>

@@ -1,0 +1,23 @@
+# 端口号
+server:
+  port: 8521
+# 数据库连接池配置
+spring:
+  data:
+    redis:
+      host: 192.168.239.134
+      port: 6389
+      password: 123456
+# nacos注册中心
+  cloud:
+    nacos:
+      discovery:
+        server-addr: http://192.168.239.134:8848
+spzx:
+  sms:
+    host: "https://dfsns.market.alicloudapi.com"
+    path: "/data/send_sms"
+    method: "POST"
+    appcode: "b53a9068360e44318c707000f93e05e7"
+    template_id: "CST_ptdie100"
+

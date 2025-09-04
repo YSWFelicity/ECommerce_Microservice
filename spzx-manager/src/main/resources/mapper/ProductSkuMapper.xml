@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.atguigu.spzx.manager.mapper.ProductSkuMapper">
+
+    <update id="deleteByProductId">
+        UPDATE product_sku SET is_deleted = 1
+        WHERE is_deleted = 0 AND product_id = #{productId}
+    </update>
+
+    <insert id="saveBatch">
+        INSERT INTO product_sku(sku_code, sku_name, product_id, thumb_img, sale_price, market_price,
+                                cost_price, stock_num, sale_num, sku_spec, weight, volume, status,
+                                create_time, update_time, is_deleted)
+        VALUES
+            <foreach collection="list" item="sku" separator=",">
+                (#{sku.skuCode} , #{sku.skuName} , #{sku.productId} , #{sku.thumbImg}, #{sku.salePrice},#{sku.marketPrice},
+                #{sku.costPrice} , #{sku.stockNum} , #{sku.saleNum} , #{sku.skuSpec} , #{sku.weight} , #{sku.volume}, #{sku.status},
+                now(),now() , 0)
+            </foreach>
+    </insert>
+
+    <select id="selectByProductId" resultType="com.atguigu.spzx.model.entity.product.ProductSku">
+        SELECT id, sku_code, sku_name, product_id, thumb_img, sale_price, market_price, cost_price, stock_num, sale_num, sku_spec, weight, volume, status, create_time, update_time, is_deleted
+            FROM product_sku
+            WHERE is_deleted = 0 AND product_id = #{productId}
+    </select>
+<!-- 项目较大数据较多 库存可以拆分 -->
+    <update id="updateById">
+        update product_sku set
+            sku_name = #{skuName}, thumb_img = #{thumbImg}, sale_price = #{salePrice}, market_price = #{marketPrice},
+            cost_price = #{costPrice}, stock_num = #{stockNum}, weight = #{weight}, volume = #{volume}, update_time = now()
+            where is_deleted = 0 and #{id}
+</update>
+
+    <update id="updateStatusByProductId">
+        update product_sku set status = #{status}, update_time = now()
+        where is_deleted = 0 and product_id = #{productId}
+    </update>
+</mapper>
